@@ -60,14 +60,10 @@ Python dependencies (see `requirements.txt`):
 - MarkupSafe
 - pandas
 
-Node.js dependencies (see `package.json`):
-- tailwindcss
-- autoprefixer
-- daisyui
-- postcss
+Node.js dependencies (see `package.json`; Node.js 20 or later):
+- @tailwindcss/cli (Tailwind CSS v4, configured in `src/styles.css`)
+- daisyui (v5)
 - @tailwindcss/typography
-- @tailwindcss/forms
-- tailwindcss-animate
 
 ## Usage
 

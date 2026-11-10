@@ -130,10 +130,10 @@
     a.mtile:active { transform: scale(0.97); }        /* Metro press */
 
     /* --- tile colours, straight from the DaisyUI theme palette --- */
-    .mtile--p { background: oklch(var(--p)); color: oklch(var(--pc)); }
-    .mtile--s { background: oklch(var(--s)); color: oklch(var(--sc)); }
-    .mtile--a { background: oklch(var(--a)); color: oklch(var(--ac)); }
-    .mtile--n { background: oklch(var(--b3)); color: oklch(var(--bc)); }
+    .mtile--p { background: var(--color-primary); color: var(--color-primary-content); }
+    .mtile--s { background: var(--color-secondary); color: var(--color-secondary-content); }
+    .mtile--a { background: var(--color-accent); color: var(--color-accent-content); }
+    .mtile--n { background: var(--color-base-300); color: var(--color-base-content); }
 
     /* --- tile content --- */
     .mtile__icon { line-height: 0; }
@@ -171,7 +171,7 @@
         flex: 1 1 auto;
         min-height: 7rem;
         overflow: hidden;
-        background: oklch(var(--b3));      /* theme-matching backing, seen edge-on mid-flip */
+        background: var(--color-base-300);      /* theme-matching backing, seen edge-on mid-flip */
         perspective: 900px;
     }
     .metro-face {
@@ -186,9 +186,9 @@
         will-change: transform;
     }
     .metro-quote-tile:hover .metro-face { filter: brightness(1.08); }
-    .metro-face.c0 { background: oklch(var(--p)); color: oklch(var(--pc)); }
-    .metro-face.c1 { background: oklch(var(--s)); color: oklch(var(--sc)); }
-    .metro-face.c2 { background: oklch(var(--a)); color: oklch(var(--ac)); }
+    .metro-face.c0 { background: var(--color-primary); color: var(--color-primary-content); }
+    .metro-face.c1 { background: var(--color-secondary); color: var(--color-secondary-content); }
+    .metro-face.c2 { background: var(--color-accent); color: var(--color-accent-content); }
 
     /* the flap tumbles forward: old face rotates up & away, new face drops in */
     .metro-face.flip-out { animation: metroFlipOut 0.32s ease-in forwards; }
@@ -231,9 +231,9 @@
         justify-content: space-between;
         margin-top: 1.5rem;
         padding-top: 1.25rem;
-        border-top: 1px solid oklch(var(--bc) / 0.2);
+        border-top: 1px solid color-mix(in oklab, var(--color-base-content) 20%, transparent);
         font-size: 0.82rem;
-        color: oklch(var(--bc) / 0.6);
+        color: color-mix(in oklab, var(--color-base-content) 60%, transparent);
     }
     @media (min-width: 640px) { .metro-bottom { flex-direction: row; } }
 
@@ -243,10 +243,10 @@
         letter-spacing: 0.08em;
         font-size: 0.7rem;
         font-weight: 700;
-        color: oklch(var(--bc) / 0.7);
+        color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
         transition: color 0.2s ease;
     }
-    .metro-links a:hover { color: oklch(var(--p)); }
+    .metro-links a:hover { color: var(--color-primary); }
     .metro-toplink { display: inline-flex; align-items: center; gap: 0.35rem; }
 </style>
 

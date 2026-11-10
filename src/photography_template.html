@@ -13,7 +13,8 @@
 </head>
 <body>
 
-<header>{% include 'header.html' %}</header>
+{% set nav_active = 'photography' %}
+{% include 'header.html' %}
 
 <!-- Hero -->
 <section class="py-16 border-b border-base-200">
@@ -30,7 +31,7 @@
 {% if albums | length > 1 %}
 <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl pt-6 pb-2">
   <div class="enter inline-flex gap-0.5 bg-base-200 rounded-xl p-1" style="--i: 1">
-    <button class="album-tab px-4 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 cursor-pointer bg-base-100 shadow-sm text-base-content"
+    <button class="album-tab px-4 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 cursor-pointer bg-base-100 shadow-xs text-base-content"
             data-album="__all__" onclick="filterAlbum(this, null)">All</button>
     {% for album in albums %}
     <button class="album-tab px-4 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 cursor-pointer text-base-content/50 hover:text-base-content"
@@ -56,7 +57,7 @@
            class="w-full block transition-all duration-500 group-hover:scale-[1.03] group-hover:brightness-90">
       {% if photo.alt %}
       <div class="absolute inset-0 flex items-end opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-        <p class="w-full px-4 py-3 bg-gradient-to-t from-black/70 via-black/20 to-transparent text-white text-xs font-medium tracking-wide">
+        <p class="w-full px-4 py-3 bg-linear-to-t from-black/70 via-black/20 to-transparent text-white text-xs font-medium tracking-wide">
           {{ photo.alt }}
         </p>
       </div>
@@ -171,7 +172,7 @@ function filterAlbum(btn, album) {
   document.querySelectorAll('.album-tab').forEach(b => {
     const active = b === btn;
     b.classList.toggle('bg-base-100', active);
-    b.classList.toggle('shadow-sm', active);
+    b.classList.toggle('shadow-xs', active);
     b.classList.toggle('text-base-content', active);
     b.classList.toggle('text-base-content/50', !active);
   });

@@ -15,6 +15,10 @@
     document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'winter';
   })();
 </script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
 <meta name="description" content="Talks, events and news from Puyu Wang.">
 <link rel="canonical" href="https://puyuwang.org/updates.html">
 <link href="./styles.css" rel="stylesheet">
@@ -22,96 +26,309 @@
 </head>
 <body>
 
-<header><div class="site-nav navbar bg-base-100 shadow-lg sticky top-0 z-50 backdrop-blur-sm bg-opacity-90">
-    <div class="navbar-start">
-      <!--- The dropdown menu is hidden on large screens -->
-      <!-- Mobile menu button -->
-      <div class="dropdown lg:hidden">
-        <label tabindex="0" role="button" aria-label="Menu" class="btn btn-ghost btn-circle hover:bg-base-200">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" />
-          </svg>
-        </label>
-        <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 p-2 shadow-lg bg-base-100 rounded-box w-52 z-50">
-          <li><a class="hover:text-primary transition-colors duration-200" href="/page/aboutme.html">About</a></li>
-          <li><a class="hover:text-primary transition-colors duration-200" href="https://eng.ox.ac.uk/people/puyu-wang/">Contact</a></li>
-          <li><a class="hover:text-primary transition-colors duration-200" href="/blog_index.html">Blog</a></li>
-          <li><a class="hover:text-primary transition-colors duration-200" href="/photography.html">Photography</a></li>
-        </ul>
-      </div>
-     
-      <!-- Site title on a gradient -->
-      <a class="btn btn-ghost normal-case text-xl" href="/index.html">
-        <span class="box-decoration-clone bg-gradient-to-r from-indigo-600 to-pink-500 text-white px-2">
-          Puyu Wang
-        </span>
-      </a>
-      <div class="hidden lg:flex">
-        <a class="btn btn-ghost text-xl" href="/page/aboutme.html">About</a>
-        <a class="btn btn-ghost text-xl" href="https://eng.ox.ac.uk/people/puyu-wang/">Contact</a>
-        <a class="btn btn-ghost text-xl" href="/blog_index.html">Blog</a>
-        <a class="btn btn-ghost text-xl" href="/photography.html">Photography</a>
-      </div>
-    
-    </div>
-    
-    <div class="navbar-end">
-             
 
-      <!-- Theme toggle (the icon turns only when clicked) -->
-      <label class="swap swap-rotate">
-        <input type="checkbox" class="theme-controller" value="dark" aria-label="Dark mode" />
-        <!-- Sun icon -->
-        <svg
-          class="swap-off h-10 w-10 fill-current"
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24">
-          <path
-            d="M5.64,17l-.71.71a1,1,0,0,0,0,1.41,1,1,0,0,0,1.41,0l.71-.71A1,1,0,0,0,5.64,17ZM5,12a1,1,0,0,0-1-1H3a1,1,0,0,0,0,2H4A1,1,0,0,0,5,12Zm7-7a1,1,0,0,0,1-1V3a1,1,0,0,0-2,0V4A1,1,0,0,0,12,5ZM5.64,7.05a1,1,0,0,0,.7.29,1,1,0,0,0,.71-.29,1,1,0,0,0,0-1.41l-.71-.71A1,1,0,0,0,4.93,6.34Zm12,.29a1,1,0,0,0,.7-.29l.71-.71a1,1,0,1,0-1.41-1.41L17,5.64a1,1,0,0,0,0,1.41A1,1,0,0,0,17.66,7.34ZM21,11H20a1,1,0,0,0,0,2h1a1,1,0,0,0,0-2Zm-9,8a1,1,0,0,0-1,1v1a1,1,0,0,0,2,0V20A1,1,0,0,0,12,19ZM18.36,17A1,1,0,0,0,17,18.36l.71.71a1,1,0,0,0,1.41,0,1,1,0,0,0,0-1.41ZM12,6.5A5.5,5.5,0,1,0,17.5,12,5.51,5.51,0,0,0,12,6.5Zm0,9A3.5,3.5,0,1,1,15.5,12,3.5,3.5,0,0,1,12,15.5Z" />
-        </svg>
+
+
+
+
+
+
+
+
+
+<svg class="site-glass-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <filter id="site-glass-lens" filterUnits="userSpaceOnUse" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="1" result="soft"/>
+    <feImage result="bend" x="0" y="0" width="1" height="1" preserveAspectRatio="none"/>
+    <feDisplacementMap in="soft" in2="bend" scale="0" xChannelSelector="R" yChannelSelector="G" result="r0"/>
+    <feDisplacementMap in="soft" in2="bend" scale="0" xChannelSelector="R" yChannelSelector="G" result="g0"/>
+    <feDisplacementMap in="soft" in2="bend" scale="0" xChannelSelector="R" yChannelSelector="G" result="b0"/>
+    <feColorMatrix in="r0" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
+    <feColorMatrix in="g0" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+    <feColorMatrix in="b0" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
+    <feComposite in="r" in2="g" operator="arithmetic" k2="1" k3="1" result="rg"/>
+    <feComposite in="rg" in2="b" operator="arithmetic" k2="1" k3="1" result="seen"/>
+    <feColorMatrix in="seen" type="saturate" values="6" result="vivid"/>
+    <feImage result="light" x="0" y="0" width="1" height="1" preserveAspectRatio="none"/>
+    <feComposite in="vivid" in2="light" operator="in" result="rim"/>
+    <feMerge>
+      <feMergeNode in="seen"/>
+      <feMergeNode in="rim"/>
+    </feMerge>
+  </filter>
+
+</svg>
+
+
+<div class="site-top">
+  
+<span class="site-glass" aria-hidden="true"><i></i><b></b></span>
+
+
+  <header class="site-nav" id="site-nav">
+
+    <a href="/index.html" class="site-brand" aria-label="Puyu Wang — home">
+      <span class="site-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      Puyu Wang
+    </a>
+
+    <nav class="site-links" aria-label="Main">
       
-        <!-- Moon icon -->
-        <svg
-        class="swap-on h-10 w-10 fill-current"
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 24 24">
-        <path
-          d="M21.64,13a1,1,0,0,0-1.05-.14,8.05,8.05,0,0,1-3.37.73A8.15,8.15,0,0,1,9.08,5.49a8.59,8.59,0,0,1,.25-2A1,1,0,0,0,8,2.36,10.14,10.14,0,1,0,22,14.05,1,1,0,0,0,21.64,13Zm-9.5,6.69A8.14,8.14,0,0,1,7.08,5.22v.27A10.15,10.15,0,0,0,17.22,15.63a9.79,9.79,0,0,0,2.1-.22A8.11,8.11,0,0,1,12.14,19.73Z" />
+
+<a href="/index.html" >Home</a>
+
+<a href="/page/aboutme.html" >About</a>
+
+<a href="/blog_index.html" >Blog</a>
+
+<a href="/photography.html" >Photography</a>
+
+<a href="https://eng.ox.ac.uk/people/puyu-wang/" >Contact <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"
+     style="width:.75rem;height:.75rem;opacity:.5" fill="none" stroke="currentColor"
+     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+     ><path d="M6 3h7v7"/><path d="M13 3 4.5 11.5"/><path d="M11 13H3V5"/></svg></a>
+
+
+    </nav>
+
+    <!-- Light/dark: flips the page's data-theme via daisyUI's theme-controller.
+         theme_head.html picks the starting theme; the script below keeps it. -->
+    <label class="site-icon swap" title="Dark mode">
+      <input type="checkbox" class="theme-controller" value="dark" aria-label="Dark mode" />
+      <svg class="swap-off" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/>
       </svg>
-      </label>
+      <svg class="swap-on" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/>
+      </svg>
+    </label>
 
-      <script>
-        // Theme, part 2 of 2: theme_head.html has already set the theme in
-        // <head>; this ticks the switch to match, saves the visitor's choice
-        // when they flip it, and follows the device's setting until they do.
-        (() => {
-          const toggle = document.currentScript.previousElementSibling.querySelector('.theme-controller');
-          const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+    <!-- Phone: opens the menu panel under the pill -->
+    <button type="button" class="site-icon site-menu" aria-label="Menu" aria-expanded="false" aria-controls="site-menu-panel">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    </button>
 
-          const apply = (theme) => {
-            toggle.checked = theme === 'dark';
-            document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'winter';
-          };
-          apply(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+  </header>
+</div>
 
-          toggle.addEventListener('change', () => {
-            const theme = toggle.checked ? 'dark' : 'light';
-            apply(theme);
-            try { localStorage.setItem('theme', theme); } catch (e) {}
-          });
-          systemDark.addEventListener('change', (event) => {
-            let chosen = null;
-            try { chosen = localStorage.getItem('theme'); } catch (e) {}
-            if (!chosen) apply(event.matches ? 'dark' : 'light');
-          });
-        })();
-      </script>
 
-      
+<nav class="site-menu-panel" id="site-menu-panel" aria-label="Main">
   
-    </div>  
-  
-  </div></header>
+
+<a href="/index.html" >Home</a>
+
+<a href="/page/aboutme.html" >About</a>
+
+<a href="/blog_index.html" >Blog</a>
+
+<a href="/photography.html" >Photography</a>
+
+<a href="https://eng.ox.ac.uk/people/puyu-wang/" >Contact <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"
+     style="width:.75rem;height:.75rem;opacity:.5" fill="none" stroke="currentColor"
+     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+     ><path d="M6 3h7v7"/><path d="M13 3 4.5 11.5"/><path d="M11 13H3V5"/></svg></a>
+
+
+</nav>
+
+<script>
+  (() => {
+    const header = document.getElementById('site-nav');
+    const panel = document.getElementById('site-menu-panel');
+
+    // Theme, part 2 of 2: theme_head.html has already set the theme in
+    // <head>; this ticks the switch to match, saves the visitor's choice
+    // when they flip it, and follows the device's setting until they do.
+    const toggle = header.querySelector('.theme-controller');
+    const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const saved = () => {
+      try { return localStorage.getItem('theme'); } catch (e) { return null; }
+    };
+    const apply = (theme) => {
+      toggle.checked = theme === 'dark';
+      document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'winter';
+    };
+    apply(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+
+    toggle.addEventListener('change', () => {
+      const theme = toggle.checked ? 'dark' : 'light';
+      apply(theme);
+      try { localStorage.setItem('theme', theme); } catch (e) {}
+    });
+    systemDark.addEventListener('change', (event) => {
+      if (!saved()) apply(event.matches ? 'dark' : 'light');
+    });
+    // Back/Forward can restore this page from the browser's cache exactly
+    // as it was left, so a theme switched on another page since then would
+    // not show. Re-read the choice whenever that happens.
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) apply(saved() || (systemDark.matches ? 'dark' : 'light'));
+    });
+
+    // Liquid glass (see the notes on glass() above). The glass is a flat
+    // slab BASE px thick, its rim rounded over the outer BEZEL px: rising
+    // RISE px more in a squircle, steep at the very edge and flattening
+    // out inward. Looking straight down at a point t px in from the rim,
+    // the line of sight meets the surface at a slant (the steeper the
+    // surface, the more), bends there by Snell's law, and reaches what is
+    // behind the glass further in, by the slab's depth there times the
+    // tangent of the bend. That pull is worked out once for every depth
+    // (pull below). Right at the rim it reaches far in; closer in, less
+    // and less, falling faster than t grows at first, so the rim shows
+    // what is far in, mirrored, and then what is a little further in,
+    // enlarged, until the glass is flat. The glass is a rectangle with
+    // round corners (half the pill's height, so its ends are round); for
+    // each point of it
+    // the script finds t and which way the rim faces there (the outward
+    // normal, nx, ny). The pull, inward along the normal, is written into
+    // the map as red (across) and green (down), 128 meaning no move, and
+    // the filter's scale turns the map's ±127 back into ±most px. The
+    // second map is the ring of light, a thin line just inside the rim,
+    // brightest where the rim faces the light (from the top, a little to
+    // the left) or faces straight away from it. Both maps are drawn at
+    // twice the glass's size, so the steep rim stays smooth on any screen.
+    // Chromium only (navigator.userAgentData is Chromium's own).
+    const pill = document.querySelector('.site-top');
+    if (navigator.userAgentData && CSS.supports('backdrop-filter', 'url(#site-glass-lens)')) {
+      const BASE = 20;                 // px: the flat slab's thickness
+      const RISE = 19;                 // px: how much the rounded rim rises over it
+      const BEZEL = 24;                // px in from the rim, where the glass is flat
+      const INDEX = 1.5;               // how strongly glass bends light
+      const FRINGE = [1, 1.04, 1.08];  // red, green and blue bend this much
+      const LIGHT = [-0.5, -0.866];    // the light's direction: from the top, a little left
+      const DENSITY = 2;               // map pixels per CSS pixel
+
+      const STEP = 0.05;
+      const pull = new Float32Array(Math.ceil(BEZEL / STEP) + 1);
+      pull.forEach((_, k) => {
+        const u = Math.min(1, (k * STEP) / BEZEL);
+        const g = 1 - (1 - u) ** 4;    // the rim's height is RISE * g^¼
+        const slope = u === 0 ? Infinity : (RISE / BEZEL) * g ** -0.75 * (1 - u) ** 3;
+        const meet = Math.atan(slope);                 // the slant the line of sight meets
+        const onward = Math.asin(Math.sin(meet) / INDEX);  // and goes on at, in the glass
+        pull[k] = (BASE + RISE * g ** 0.25) * Math.tan(meet - onward);
+      });
+      const most = Math.max(...pull);
+      const pullAt = (t) => {
+        if (t >= BEZEL) return 0;
+        const k = Math.floor(t / STEP);
+        return pull[k] + (pull[k + 1] - pull[k]) * (t / STEP - k);
+      };
+
+      // The two maps for glass w × h px, its corners rounded to radius round
+      const draw = (w, h, round) => {
+        const cw = w * DENSITY;
+        const ch = h * DENSITY;
+        const canvas = document.createElement('canvas');
+        canvas.width = cw;
+        canvas.height = ch;
+        const ctx = canvas.getContext('2d');
+        const bend = ctx.createImageData(cw, ch);
+        const light = ctx.createImageData(cw, ch);
+        const sx = w / 2 - round;   // half the straight part of the top and bottom
+        const sy = h / 2 - round;   // and of the sides
+        for (let y = 0; y < ch; y += 1) {
+          for (let x = 0; x < cw; x += 1) {
+            const px = (x + 0.5) / DENSITY - w / 2;   // from the middle
+            const py = (y + 0.5) / DENSITY - h / 2;
+            const qx = Math.abs(px) - sx;   // how far past the straight parts
+            const qy = Math.abs(py) - sy;
+            let t;
+            let nx = 0;
+            let ny = 0;
+            if (qx > 0 && qy > 0) {         // in a round corner
+              const d = Math.hypot(qx, qy);
+              t = round - d;
+              nx = (Math.sign(px) * qx) / d;
+              ny = (Math.sign(py) * qy) / d;
+            } else if (qx > qy) {           // nearest a side
+              t = round - qx;
+              nx = Math.sign(px);
+            } else {                        // nearest the top or bottom
+              t = round - qy;
+              ny = Math.sign(py);
+            }
+            t = Math.max(0, t);
+            const inward = pullAt(t) / most;
+            const i = (y * cw + x) * 4;
+            bend.data[i] = 128 - Math.round(127 * nx * inward);
+            bend.data[i + 1] = 128 - Math.round(127 * ny * inward);
+            bend.data[i + 2] = 128;
+            bend.data[i + 3] = 255;
+            const facing = (nx * LIGHT[0] + ny * LIGHT[1]) ** 2;
+            const ring = Math.max(0, 1 - (t - 1.2) ** 2);   // a line about 2px wide
+            light.data[i] = light.data[i + 1] = light.data[i + 2] = 255;
+            light.data[i + 3] = Math.round(255 * facing * ring);
+          }
+        }
+        ctx.putImageData(bend, 0, 0);
+        const bendUrl = canvas.toDataURL();
+        ctx.putImageData(light, 0, 0);
+        return [bendUrl, canvas.toDataURL()];
+      };
+
+      // Fit the glass in host, and its lens filter, to host's size; and
+      // again whenever that changes.
+      const follow = (host, lens) => {
+        const glass = host.querySelector('.site-glass');
+        let size = '';
+        const fit = (width, height) => {
+          const w = Math.round(width);
+          const h = Math.round(height);
+          if (!w || !h || size === `${w}x${h}`) return;
+          size = `${w}x${h}`;
+          const round = Math.min(parseFloat(getComputedStyle(host).borderTopLeftRadius) || 0, w / 2, h / 2);
+          const urls = draw(w, h, round);
+          lens.setAttribute('width', w);
+          lens.setAttribute('height', h);
+          lens.querySelectorAll('feImage').forEach((map, k) => {
+            map.setAttribute('width', w);
+            map.setAttribute('height', h);
+            map.setAttribute('href', urls[k]);
+          });
+          lens.querySelectorAll('feDisplacementMap').forEach((step, c) => {
+            step.setAttribute('scale', (most * FRINGE[c] * 255) / 127);
+          });
+          glass.querySelector('b').style.backgroundImage = `url(${urls[1]})`;
+          glass.classList.add('refract');
+        };
+        new ResizeObserver(([entry]) => {
+          fit(entry.borderBoxSize[0].inlineSize, entry.borderBoxSize[0].blockSize);
+        }).observe(host);
+      };
+
+      follow(pill, document.getElementById('site-glass-lens'));
+    }
+
+    // The highlight follows the pointer across the pill
+    header.addEventListener('pointermove', (e) => {
+      const r = header.getBoundingClientRect();
+      header.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      header.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+    header.addEventListener('pointerleave', () => {
+      header.style.removeProperty('--mx');
+      header.style.removeProperty('--my');
+    });
+
+    // Phone menu: open and close the panel; Escape or a click elsewhere
+    // closes it.
+    const menu = header.querySelector('.site-menu');
+    const setOpen = (open) => {
+      panel.classList.toggle('open', open);
+      menu.setAttribute('aria-expanded', open);
+    };
+    menu.addEventListener('click', () => setOpen(!panel.classList.contains('open')));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+    document.addEventListener('click', (e) => {
+      if (!header.contains(e.target) && !panel.contains(e.target)) setOpen(false);
+    });
+  })();
+</script>
 
 <!-- Hero -->
 <section class="py-16 border-b border-base-200">
@@ -134,7 +351,7 @@
       
       
       <li id="update-2026-10-26" class="flex gap-4 group scroll-mt-24 -mx-3 px-3 rounded-xl target:bg-base-200">
-        <div class="flex flex-col items-center pt-2 flex-shrink-0">
+        <div class="flex flex-col items-center pt-2 shrink-0">
           <div class="w-2.5 h-2.5 rounded-full bg-accent/60"></div>
           <div class="w-px flex-1 bg-base-300 mt-1 group-last:hidden"></div>
         </div>
@@ -146,7 +363,7 @@
       
       
       <li id="update-2026-09-13" class="flex gap-4 group scroll-mt-24 -mx-3 px-3 rounded-xl target:bg-base-200">
-        <div class="flex flex-col items-center pt-2 flex-shrink-0">
+        <div class="flex flex-col items-center pt-2 shrink-0">
           <div class="w-2.5 h-2.5 rounded-full bg-accent/60"></div>
           <div class="w-px flex-1 bg-base-300 mt-1 group-last:hidden"></div>
         </div>
@@ -158,7 +375,7 @@
       
       
       <li id="update-2026-05-01" class="flex gap-4 group scroll-mt-24 -mx-3 px-3 rounded-xl target:bg-base-200">
-        <div class="flex flex-col items-center pt-2 flex-shrink-0">
+        <div class="flex flex-col items-center pt-2 shrink-0">
           <div class="w-2.5 h-2.5 rounded-full bg-accent/60"></div>
           <div class="w-px flex-1 bg-base-300 mt-1 group-last:hidden"></div>
         </div>
@@ -170,7 +387,7 @@
       
       
       <li id="update-2026-03-08" class="flex gap-4 group scroll-mt-24 -mx-3 px-3 rounded-xl target:bg-base-200">
-        <div class="flex flex-col items-center pt-2 flex-shrink-0">
+        <div class="flex flex-col items-center pt-2 shrink-0">
           <div class="w-2.5 h-2.5 rounded-full bg-accent/60"></div>
           <div class="w-px flex-1 bg-base-300 mt-1 group-last:hidden"></div>
         </div>
@@ -189,7 +406,7 @@
       
       
       <li id="update-2025-11-06" class="flex gap-4 group scroll-mt-24 -mx-3 px-3 rounded-xl target:bg-base-200">
-        <div class="flex flex-col items-center pt-2 flex-shrink-0">
+        <div class="flex flex-col items-center pt-2 shrink-0">
           <div class="w-2.5 h-2.5 rounded-full bg-accent/60"></div>
           <div class="w-px flex-1 bg-base-300 mt-1 group-last:hidden"></div>
         </div>
@@ -201,7 +418,7 @@
       
       
       <li id="update-2025-06-07" class="flex gap-4 group scroll-mt-24 -mx-3 px-3 rounded-xl target:bg-base-200">
-        <div class="flex flex-col items-center pt-2 flex-shrink-0">
+        <div class="flex flex-col items-center pt-2 shrink-0">
           <div class="w-2.5 h-2.5 rounded-full bg-accent/60"></div>
           <div class="w-px flex-1 bg-base-300 mt-1 group-last:hidden"></div>
         </div>
@@ -213,7 +430,7 @@
       
       
       <li id="update-2025-05-31" class="flex gap-4 group scroll-mt-24 -mx-3 px-3 rounded-xl target:bg-base-200">
-        <div class="flex flex-col items-center pt-2 flex-shrink-0">
+        <div class="flex flex-col items-center pt-2 shrink-0">
           <div class="w-2.5 h-2.5 rounded-full bg-accent/60"></div>
           <div class="w-px flex-1 bg-base-300 mt-1 group-last:hidden"></div>
         </div>
@@ -225,7 +442,7 @@
       
       
       <li id="update-2025-05-20" class="flex gap-4 group scroll-mt-24 -mx-3 px-3 rounded-xl target:bg-base-200">
-        <div class="flex flex-col items-center pt-2 flex-shrink-0">
+        <div class="flex flex-col items-center pt-2 shrink-0">
           <div class="w-2.5 h-2.5 rounded-full bg-accent/60"></div>
           <div class="w-px flex-1 bg-base-300 mt-1 group-last:hidden"></div>
         </div>
@@ -237,7 +454,7 @@
       
       
       <li id="update-2025-04-10" class="flex gap-4 group scroll-mt-24 -mx-3 px-3 rounded-xl target:bg-base-200">
-        <div class="flex flex-col items-center pt-2 flex-shrink-0">
+        <div class="flex flex-col items-center pt-2 shrink-0">
           <div class="w-2.5 h-2.5 rounded-full bg-accent/60"></div>
           <div class="w-px flex-1 bg-base-300 mt-1 group-last:hidden"></div>
         </div>
@@ -249,7 +466,7 @@
       
       
       <li id="update-2025-03-16" class="flex gap-4 group scroll-mt-24 -mx-3 px-3 rounded-xl target:bg-base-200">
-        <div class="flex flex-col items-center pt-2 flex-shrink-0">
+        <div class="flex flex-col items-center pt-2 shrink-0">
           <div class="w-2.5 h-2.5 rounded-full bg-accent/60"></div>
           <div class="w-px flex-1 bg-base-300 mt-1 group-last:hidden"></div>
         </div>
@@ -268,7 +485,7 @@
       
       
       <li id="update-2024-03-05" class="flex gap-4 group scroll-mt-24 -mx-3 px-3 rounded-xl target:bg-base-200">
-        <div class="flex flex-col items-center pt-2 flex-shrink-0">
+        <div class="flex flex-col items-center pt-2 shrink-0">
           <div class="w-2.5 h-2.5 rounded-full bg-accent/60"></div>
           <div class="w-px flex-1 bg-base-300 mt-1 group-last:hidden"></div>
         </div>
@@ -416,10 +633,10 @@
     a.mtile:active { transform: scale(0.97); }        /* Metro press */
 
     /* --- tile colours, straight from the DaisyUI theme palette --- */
-    .mtile--p { background: oklch(var(--p)); color: oklch(var(--pc)); }
-    .mtile--s { background: oklch(var(--s)); color: oklch(var(--sc)); }
-    .mtile--a { background: oklch(var(--a)); color: oklch(var(--ac)); }
-    .mtile--n { background: oklch(var(--b3)); color: oklch(var(--bc)); }
+    .mtile--p { background: var(--color-primary); color: var(--color-primary-content); }
+    .mtile--s { background: var(--color-secondary); color: var(--color-secondary-content); }
+    .mtile--a { background: var(--color-accent); color: var(--color-accent-content); }
+    .mtile--n { background: var(--color-base-300); color: var(--color-base-content); }
 
     /* --- tile content --- */
     .mtile__icon { line-height: 0; }
@@ -457,7 +674,7 @@
         flex: 1 1 auto;
         min-height: 7rem;
         overflow: hidden;
-        background: oklch(var(--b3));      /* theme-matching backing, seen edge-on mid-flip */
+        background: var(--color-base-300);      /* theme-matching backing, seen edge-on mid-flip */
         perspective: 900px;
     }
     .metro-face {
@@ -472,9 +689,9 @@
         will-change: transform;
     }
     .metro-quote-tile:hover .metro-face { filter: brightness(1.08); }
-    .metro-face.c0 { background: oklch(var(--p)); color: oklch(var(--pc)); }
-    .metro-face.c1 { background: oklch(var(--s)); color: oklch(var(--sc)); }
-    .metro-face.c2 { background: oklch(var(--a)); color: oklch(var(--ac)); }
+    .metro-face.c0 { background: var(--color-primary); color: var(--color-primary-content); }
+    .metro-face.c1 { background: var(--color-secondary); color: var(--color-secondary-content); }
+    .metro-face.c2 { background: var(--color-accent); color: var(--color-accent-content); }
 
     /* the flap tumbles forward: old face rotates up & away, new face drops in */
     .metro-face.flip-out { animation: metroFlipOut 0.32s ease-in forwards; }
@@ -517,9 +734,9 @@
         justify-content: space-between;
         margin-top: 1.5rem;
         padding-top: 1.25rem;
-        border-top: 1px solid oklch(var(--bc) / 0.2);
+        border-top: 1px solid color-mix(in oklab, var(--color-base-content) 20%, transparent);
         font-size: 0.82rem;
-        color: oklch(var(--bc) / 0.6);
+        color: color-mix(in oklab, var(--color-base-content) 60%, transparent);
     }
     @media (min-width: 640px) { .metro-bottom { flex-direction: row; } }
 
@@ -529,10 +746,10 @@
         letter-spacing: 0.08em;
         font-size: 0.7rem;
         font-weight: 700;
-        color: oklch(var(--bc) / 0.7);
+        color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
         transition: color 0.2s ease;
     }
-    .metro-links a:hover { color: oklch(var(--p)); }
+    .metro-links a:hover { color: var(--color-primary); }
     .metro-toplink { display: inline-flex; align-items: center; gap: 0.35rem; }
 </style>
 

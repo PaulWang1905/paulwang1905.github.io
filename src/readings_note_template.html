@@ -12,9 +12,7 @@
 </head>
 <body class="bg-base-200 min-h-screen">
 
-  <header>
-    {% include 'header.html' %}
-  </header>
+  {% include 'header.html' %}
     <div class="max-w-7xl mx-auto px-4 py-6">
         <!-- Header -->
         <div class="enter card bg-base-100 shadow-md mb-6">
@@ -119,18 +117,14 @@
                     </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div class="form-control">
-                        <label class="label">
-                            <span class="label-text">Search</span>
-                        </label>
-                        <input type="text" id="searchInput" placeholder="Search papers..." 
-                               class="input input-bordered w-full">
+                    <div class="fieldset">
+                        <label class="fieldset-legend" for="searchInput">Search</label>
+                        <input type="text" id="searchInput" placeholder="Search papers..."
+                               class="input w-full">
                     </div>
-                    <div class="form-control">
-                        <label class="label">
-                            <span class="label-text">Sort by</span>
-                        </label>
-                        <select id="sortSelect" class="select select-bordered w-full">
+                    <div class="fieldset">
+                        <label class="fieldset-legend" for="sortSelect">Sort by</label>
+                        <select id="sortSelect" class="select w-full">
                             <option value="dateRead">Recently Read</option>
                             <option value="dateReadOld">Oldest Read</option>
                             <option value="title">Title (A-Z)</option>
@@ -138,11 +132,9 @@
                             <option value="paperDate">Publication Date</option>
                         </select>
                     </div>
-                    <div class="form-control">
-                        <label class="label">
-                            <span class="label-text">View</span>
-                        </label>
-                        <select id="viewSelect" class="select select-bordered w-full">
+                    <div class="fieldset">
+                        <label class="fieldset-legend" for="viewSelect">View</label>
+                        <select id="viewSelect" class="select w-full">
                             <option value="cards">Cards</option>
                             <option value="list">Table</option>
                         </select>
@@ -705,7 +697,7 @@
                 
                 this.filteredReadings.forEach(reading => {
                     const card = document.createElement('div');
-                    card.className = 'card bg-gradient-to-br from-base-100 to-base-200/50 shadow-lg border border-base-300/50';
+                    card.className = 'card bg-linear-to-br from-base-100 to-base-200/50 shadow-lg border border-base-300/50';
                     
                     const formattedReadDate = this.formatDate(reading.readDate);
                     const formattedPaperDate = this.formatDate(reading.paperDate, true);

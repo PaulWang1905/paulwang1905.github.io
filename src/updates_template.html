@@ -11,7 +11,7 @@
 </head>
 <body>
 
-<header>{% include 'header.html' %}</header>
+{% include 'header.html' %}
 
 <!-- Hero -->
 <section class="py-16 border-b border-base-200">
@@ -35,7 +35,7 @@
       {# id is the target of the links in the home page's Recent updates box;
          scroll-mt keeps the entry clear of the sticky header #}
       <li id="update-{{ update.date.strftime('%Y-%m-%d') }}" class="flex gap-4 group scroll-mt-24 -mx-3 px-3 rounded-xl target:bg-base-200">
-        <div class="flex flex-col items-center pt-2 flex-shrink-0">
+        <div class="flex flex-col items-center pt-2 shrink-0">
           <div class="w-2.5 h-2.5 rounded-full bg-accent/60"></div>
           <div class="w-px flex-1 bg-base-300 mt-1 group-last:hidden"></div>
         </div>

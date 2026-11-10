@@ -22,7 +22,11 @@
   </script>{% endif %}
   <style>
     .highlight { position: relative; border-radius: 0.5rem; padding: 1rem; overflow-x: auto; margin: 1rem 0; }
-    .highlight pre { margin: 0; background: transparent; }
+    /* line-height: pygments.css sets `pre { line-height: 125% }` for every
+       pre, unlayered, so since Tailwind v4 (which puts the typography
+       plugin's rules in a cascade layer) it beats .prose's spacing. Restore
+       the typography plugin's code line height. */
+    .highlight pre { margin: 0; background: transparent; line-height: 1.7142857; }
     .prose pre { padding: 0; background: transparent; border-radius: 0; }
     .prose code::before, .prose code::after { content: none; }
     .copy-btn {
@@ -48,9 +52,9 @@
 <body>
 
 
-  <header>
-    {% include 'header.html' %}
-</header>
+  {% set nav_active = 'blog' if category != 'Page'
+                      else ('about' if link == '/page/aboutme.html' else '') %}
+  {% include 'header.html' %}
 
 
 <div class="container mx-auto px-5 p-4 max-w-6xl">
@@ -91,7 +95,7 @@
           <div class="absolute inset-0">
             <img
               src="{{ image }}"
-              class="w-full h-full object-cover filter blur-lg scale-150"
+              class="w-full h-full object-cover blur-lg scale-150"
               alt="Background image"
               loading="lazy"
               decoding="async" />
@@ -106,7 +110,7 @@
           </div>
         </div>
         {% if post_meta_data.Image_caption %}
-        <div class="absolute bottom-0 left-0 right-0 bg-black bg-opacity-50 text-white p-3 transition-opacity duration-300 opacity-0 group-hover:opacity-100">
+        <div class="absolute bottom-0 left-0 right-0 bg-black/50 text-white p-3 transition-opacity duration-300 opacity-0 group-hover:opacity-100">
           {# escaped: captions are plain text, and a credit like <https://…> would otherwise vanish as an unknown tag #}
           <p class="text-center text-sm">{{ post_meta_data.Image_caption | e }}</p>
         </div>
