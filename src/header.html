@@ -316,6 +316,22 @@
       };
 
       follow(pill, document.getElementById('site-glass-lens'));
+
+      // The same glass for the rest of the page: siteGlass(host) bends what
+      // is behind host's .site-glass, sized to host and its border-radius,
+      // through a lens filter of its own (a blank copy of the pill's). Used
+      // by the photography viewer's buttons. Other browsers keep the frosted
+      // glass the CSS gives every .site-glass.
+      let lenses = 0;
+      window.siteGlass = (host) => {
+        const lens = document.getElementById('site-glass-lens').cloneNode(true);
+        lens.id = `site-glass-lens-${++lenses}`;
+        lens.querySelectorAll('feImage').forEach((map) => map.removeAttribute('href'));
+        lens.querySelectorAll('feDisplacementMap').forEach((step) => step.setAttribute('scale', 0));
+        document.querySelector('.site-glass-defs').append(lens);
+        host.querySelector('.site-glass i').style.backdropFilter = `url(#${lens.id}) saturate(150%) brightness(1.06)`;
+        follow(host, lens);
+      };
     }
 
     // The highlight follows the pointer across the pill

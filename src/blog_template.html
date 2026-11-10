@@ -32,14 +32,14 @@
     </div>
 
     <!-- Tab switcher -->
-    <div class="enter flex gap-1 mb-8 bg-base-200 rounded-xl p-1 w-fit" style="--i: 1">
-      <button id="tab-categories" onclick="switchTab('categories')"
-        class="tab-btn px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 bg-base-100 shadow-xs text-base-content">
+    <div class="enter flex gap-2 mb-8" style="--i: 1">
+      <button type="button" id="tab-categories" onclick="switchTab('categories')"
+        class="tab-btn glass-btn" aria-pressed="true">
         Categories
       </button>
-      <button id="tab-allposts" onclick="switchTab('allposts')"
-        class="tab-btn px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-base-content/50 hover:text-base-content">
-        All Posts <span class="ml-1.5 text-xs font-normal text-base-content/40">{{ posts | length }}</span>
+      <button type="button" id="tab-allposts" onclick="switchTab('allposts')"
+        class="tab-btn glass-btn" aria-pressed="false">
+        All Posts <span class="text-xs font-normal opacity-60">{{ posts | length }}</span>
       </button>
     </div>
 
@@ -131,13 +131,13 @@
 
       <!-- Pagination -->
       <div id="pagination" class="flex items-center justify-center gap-2">
-        <button id="btn-prev" onclick="changePage(-1)" class="btn btn-sm btn-ghost border border-base-300" aria-label="Previous page">
+        <button type="button" id="btn-prev" onclick="changePage(-1)" class="glass-btn glass-btn--sm glass-btn--icon" aria-label="Previous page">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
           </svg>
         </button>
         <div id="page-numbers" class="flex gap-1"></div>
-        <button id="btn-next" onclick="changePage(1)" class="btn btn-sm btn-ghost border border-base-300" aria-label="Next page">
+        <button type="button" id="btn-next" onclick="changePage(1)" class="glass-btn glass-btn--sm glass-btn--icon" aria-label="Next page">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
           </svg>
@@ -177,10 +177,10 @@
     container.innerHTML = '';
     for (let i = 0; i < totalPages(); i++) {
       const btn = document.createElement('button');
+      btn.type = 'button';
       btn.textContent = i + 1;
-      btn.className = 'btn btn-sm border ' + (i === page
-        ? 'btn-primary border-primary'
-        : 'btn-ghost border-base-300');
+      btn.className = 'glass-btn glass-btn--sm glass-btn--icon';
+      if (i === page) btn.setAttribute('aria-current', 'page');
       btn.onclick = () => renderPage(i);
       container.appendChild(btn);
     }
@@ -198,11 +198,7 @@
     document.getElementById('panel-allposts').classList.toggle('hidden', isCategories);
 
     document.querySelectorAll('.tab-btn').forEach(btn => {
-      const active = btn.id === 'tab-' + tab;
-      btn.classList.toggle('bg-base-100', active);
-      btn.classList.toggle('shadow-xs', active);
-      btn.classList.toggle('text-base-content', active);
-      btn.classList.toggle('text-base-content/50', !active);
+      btn.setAttribute('aria-pressed', btn.id === 'tab-' + tab);
     });
 
     if (!isCategories) renderPage(0);

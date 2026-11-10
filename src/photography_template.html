@@ -6,186 +6,337 @@
 {% include 'theme_head.html' %}
 <link href="./styles.css" rel="stylesheet">
 <title>Photography — {{ meta_data.title }}</title>
-<style>
-  /* System font stack — Apple-like */
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-</style>
+<meta name="description" content="Photographs by {{ meta_data.title }}.">
 </head>
-<body>
+{# The photography page: quiet, like a gallery wall. Each series under a
+   small heading, its photos uncropped in justified rows with a caption
+   underneath; it follows the site's theme. A series filter (glass
+   buttons) shows one series at a time. Selecting a photo opens the
+   viewer, which is always dark, with liquid-glass buttons (the header's
+   glass, through window.siteGlass) and the same series filter: the page
+   and the viewer share one choice. Styles: the "Photography page" block
+   in styles.css (.ph-*).
+
+   Context from build.py: albums, and all_photos (album by album, in
+   order), each with album, src, thumb, alt, description, location (from
+   a "Location:" line in photos.md; may be None), and the facts build.py
+   reads from the image: width, height, ratio, taken (from the camera's
+   file name; may be None) and tone (a colour drawn from the photo, for
+   the viewer's glow).
+
+   Without JavaScript every photo is a plain link to the full-size image;
+   the script below turns them into the viewer. #}
+{% set series = albums | selectattr('photos') | list %}
+<body class="ph-page">
 
 {% set nav_active = 'photography' %}
 {% include 'header.html' %}
 
-<!-- Hero -->
-<section class="py-16 border-b border-base-200">
-  <div class="enter container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
-    <h1 class="text-5xl font-semibold tracking-tighter mb-3">Photography</h1>
-    <p class="text-base-content/40 text-sm tracking-wide">
-      {{ all_photos | length }} photo{{ 's' if all_photos | length != 1 }}
-      {%- if albums | length > 1 %} &middot; {{ albums | length }} albums{% endif %}
-    </p>
-  </div>
-</section>
+{# A liquid-glass layer, for the viewer's buttons (see .site-glass in styles.css) #}
+{% macro glass() %}<span class="site-glass" aria-hidden="true"><i></i><b></b></span>{% endmacro %}
 
-<!-- Album filter tabs -->
-{% if albums | length > 1 %}
-<div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl pt-6 pb-2">
-  <div class="enter inline-flex gap-0.5 bg-base-200 rounded-xl p-1" style="--i: 1">
-    <button class="album-tab px-4 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 cursor-pointer bg-base-100 shadow-xs text-base-content"
-            data-album="__all__" onclick="filterAlbum(this, null)">All</button>
-    {% for album in albums %}
-    <button class="album-tab px-4 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 cursor-pointer text-base-content/50 hover:text-base-content"
-            data-album="{{ album.name | e }}" onclick="filterAlbum(this, this.dataset.album)">{{ album.name }}</button>
-    {% endfor %}
-  </div>
-</div>
-{% endif %}
+<main class="ph" id="ph-gallery">
 
-<!-- Gallery -->
-<main class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl py-6">
-  {% if all_photos %}
-  <div class="columns-1 sm:columns-2 lg:columns-3 gap-4" id="gallery">
-    {% for photo in all_photos %}
-    <div style="--i: {{ [loop.index0 + 2, 12] | min }}" class="enter break-inside-avoid mb-4 rounded-2xl overflow-hidden cursor-pointer group relative gallery-item"
-         data-album="{{ (photo.album or '') | e }}"
-         onclick="openLightbox({{ loop.index0 }})"
-         role="button" tabindex="0"
-         onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox({{ loop.index0 }})">
-      <img src="{{ photo.thumb }}"
-           alt="{{ photo.alt }}"
-           loading="lazy"
-           class="w-full block transition-all duration-500 group-hover:scale-[1.03] group-hover:brightness-90">
-      {% if photo.alt %}
-      <div class="absolute inset-0 flex items-end opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-        <p class="w-full px-4 py-3 bg-linear-to-t from-black/70 via-black/20 to-transparent text-white text-xs font-medium tracking-wide">
-          {{ photo.alt }}
-        </p>
-      </div>
-      {% endif %}
+  <header class="ph-head enter">
+    <h1>Photography</h1>
+    <p>{{ all_photos | length }} photograph{{ 's' if all_photos | length != 1 }}{% if series | length > 1 %} · {{ series | length }} series{% endif %}</p>
+    {% if series | length > 1 %}
+    {# Series filter: one choice shared with the viewer's filter #}
+    <nav class="ph-filter" aria-label="Series">
+      <button type="button" class="glass-btn glass-btn--sm" data-album="" aria-pressed="true">All <span class="ph-filter__n">{{ all_photos | length }}</span></button>
+      {% for album in series %}
+      <button type="button" class="glass-btn glass-btn--sm" data-album="{{ (album.name or '') | e }}" aria-pressed="false">{{ album.name or 'Photographs' }} <span class="ph-filter__n">{{ album.photos | length }}</span></button>
+      {% endfor %}
+    </nav>
+    {% endif %}
+  </header>
+
+  {% set count = namespace(n=0) %}
+  {% for album in series %}
+  <section class="ph-series enter" style="--i: {{ [loop.index, 4] | min }}" data-album="{{ (album.name or '') | e }}" aria-labelledby="series-{{ loop.index }}">
+    <div class="ph-series__head">
+      <h2 id="series-{{ loop.index }}">{{ album.name or 'Photographs' }}</h2>
+      <span>{{ '%02d' % album.photos | length }}</span>
     </div>
-    {% endfor %}
-  </div>
+    {# Justified rows: each photo grows in step with its width-to-height
+       ratio, so a row's photos share one height and none is cropped #}
+    <ol class="ph-row">
+      {% for photo in album.photos %}
+      <li class="ph-frame" style="--r: {{ photo.ratio }}">
+        <figure>
+          <a href="{{ photo.src }}" class="ph-link" data-index="{{ count.n }}">
+            <img src="{{ photo.thumb }}" alt="{{ photo.alt | e }}" width="{{ photo.width }}" height="{{ photo.height }}"
+                 loading="{{ 'eager' if count.n < 3 else 'lazy' }}" decoding="async">
+          </a>
+          <figcaption><span class="ph-num">{{ '%02d' % (count.n + 1) }}</span>{{ photo.alt }}</figcaption>
+        </figure>
+      </li>
+      {% set count.n = count.n + 1 %}
+      {% endfor %}
+    </ol>
+  </section>
   {% else %}
-  <p class="text-center text-base-content/40 py-24 text-sm">
-    No photos yet — add images to <code class="font-mono">source/photo/photos.md</code>.
-  </p>
-  {% endif %}
+  <p class="ph-empty">No photos yet — add images to <code>source/photo/photos.md</code>.</p>
+  {% endfor %}
+
 </main>
 
-<!-- Lightbox -->
-<dialog id="lb-modal" class="modal">
-  <div class="modal-box w-full max-w-4xl bg-base-200 p-0 rounded-2xl overflow-hidden shadow-2xl flex flex-col">
+{# The viewer: full screen, over the photo itself blurred into ambient light #}
+<dialog class="ph-viewer" id="ph-viewer" aria-label="Photo viewer">
+  <div class="ph-viewer__ambient" aria-hidden="true"><img alt=""></div>
 
-    <!-- Top bar -->
-    <div class="flex items-center justify-between px-5 py-3 border-b border-base-300">
-      <span id="lb-counter" class="text-xs text-base-content/40 tabular-nums"></span>
-      <form method="dialog">
-        <button class="btn btn-sm btn-ghost btn-circle text-base-content/50 hover:text-base-content" aria-label="Close">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
-        </button>
-      </form>
+  <div class="ph-viewer__bar">
+    <div class="ph-viewer__meta">
+      <span id="ph-count"></span>
+      <span class="ph-viewer__series" id="ph-series"></span>
     </div>
-
-    <!-- Image — fixed height so modal doesn't resize between photos -->
-    <div class="flex items-center justify-center bg-base-300 h-[65vh]">
-      <img id="lb-img" src="" alt="" class="w-full h-full object-contain transition-opacity duration-200">
-    </div>
-
-    <!-- Caption + nav -->
-    <div class="flex items-center gap-4 px-5 py-4 border-t border-base-300">
-      <button id="lb-prev" onclick="stepLightbox(-1)" aria-label="Previous photo"
-              class="btn btn-sm btn-ghost btn-circle text-base-content/50 hover:text-base-content shrink-0">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
-        </svg>
-      </button>
-      <div class="flex-1 text-center min-w-0">
-        <p id="lb-caption" class="text-sm font-medium text-base-content truncate"></p>
-        <p id="lb-desc" class="text-xs text-base-content/50 mt-0.5 leading-relaxed"></p>
+    {% if series | length > 1 %}
+    {# Series filter: the arrows and the film strip keep to the series chosen #}
+    <div class="ph-viewer__filter">
+      {{ glass() }}
+      <div class="ph-viewer__filter-track" role="group" aria-label="Series">
+        <button type="button" data-album="" aria-pressed="true">All</button>
+        {% for album in series %}
+        <button type="button" data-album="{{ (album.name or '') | e }}" aria-pressed="false">{{ album.name or 'Photographs' }}</button>
+        {% endfor %}
       </div>
-      <button id="lb-next" onclick="stepLightbox(1)" aria-label="Next photo"
-              class="btn btn-sm btn-ghost btn-circle text-base-content/50 hover:text-base-content shrink-0">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-        </svg>
-      </button>
     </div>
+    {% endif %}
+    <button type="button" class="ph-icon" id="ph-close" aria-label="Close">
+      {{ glass() }}
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
   </div>
-  <form method="dialog" class="modal-backdrop"><button>close</button></form>
+
+  <div class="ph-viewer__stage" id="ph-stage">
+    <button type="button" class="ph-icon ph-viewer__nav" id="ph-prev" aria-label="Previous photo">
+      {{ glass() }}
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <img id="ph-img" alt="">
+    <button type="button" class="ph-icon ph-viewer__nav" id="ph-next" aria-label="Next photo">
+      {{ glass() }}
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+
+  <div class="ph-viewer__info" aria-live="polite">
+    <h2 class="ph-viewer__title" id="ph-title"></h2>
+    <p class="ph-viewer__desc" id="ph-desc"></p>
+    <dl class="ph-viewer__facts" id="ph-facts">
+      <div id="ph-taken-row"><dt>Taken</dt><dd id="ph-taken"></dd></div>
+      <div id="ph-place-row"><dt>Location</dt><dd id="ph-place"></dd></div>
+    </dl>
+  </div>
+
+  <div class="ph-strip" id="ph-strip" aria-label="Photos"></div>
 </dialog>
 
 <script>
-const PHOTOS = {{ all_photos | tojson }};
-let activeAlbum = null;
-let lbIndex = 0;
-let lbPending = null;   // the photo request whose result should be shown
+  (() => {
+    const PHOTOS = {{ all_photos | tojson }};
+    const gallery = document.getElementById('ph-gallery');
+    const links = [...gallery.querySelectorAll('.ph-link')];
+    if (!links.length) return;
+    const viewer = document.getElementById('ph-viewer');
+    const img = document.getElementById('ph-img');
+    const ambient = viewer.querySelector('.ph-viewer__ambient img');
+    const strip = document.getElementById('ph-strip');
+    const pageChips = [...gallery.querySelectorAll('.ph-filter button')];
+    const viewerChips = [...viewer.querySelectorAll('.ph-viewer__filter button')];
+    const sections = [...gallery.querySelectorAll('.ph-series')];
+    const $ = (id) => document.getElementById(id);
+    const pad = (n) => String(n).padStart(2, '0');
+    const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-function visiblePhotos() {
-  return activeAlbum ? PHOTOS.filter(p => p.album === activeAlbum) : PHOTOS;
-}
+    let album = '';        // the series shown, on the page and in the viewer ('' for all)
+    let index = 0;         // the open photo's place in PHOTOS
+    let pending = null;    // the full-size image being fetched for the viewer
 
-function openLightbox(globalIdx) {
-  const photo = PHOTOS[globalIdx];
-  const visible = visiblePhotos();
-  lbIndex = visible.indexOf(photo);
-  if (lbIndex === -1) lbIndex = 0;
-  syncLightbox();
-  document.getElementById('lb-modal').showModal();
-}
+    // The buttons and the filter in liquid glass, where the browser can
+    // bend what is behind them (header.html defines siteGlass)
+    if (window.siteGlass) {
+      viewer.querySelectorAll('.ph-icon, .ph-viewer__filter').forEach((host) => window.siteGlass(host));
+    }
 
-function stepLightbox(dir) {
-  const visible = visiblePhotos();
-  lbIndex = Math.max(0, Math.min(visible.length - 1, lbIndex + dir));
-  syncLightbox();
-}
+    // The places in PHOTOS of the photos in the chosen series
+    const shown = () => PHOTOS.map((_, i) => i).filter((i) => !album || (PHOTOS[i].album || '') === album);
 
-function syncLightbox() {
-  const visible = visiblePhotos();
-  const p = visible[lbIndex];
-  const img = document.getElementById('lb-img');
+    // Run a change as a view transition where the browser has them (the
+    // page morphs from the old state to the new), else just run it. The
+    // header's own transition name is lifted for the moment, so it does not
+    // float above the viewer while the transition runs.
+    const morph = (change) => {
+      if (!motion || !document.startViewTransition) { change(); return Promise.resolve(); }
+      document.documentElement.classList.add('ph-morphing');
+      const t = document.startViewTransition(change);
+      return t.finished.finally(() => document.documentElement.classList.remove('ph-morphing'));
+    };
 
-  // Fade out, swap src, fade in only once loaded. Only the latest request
-  // may swap, so stepping quickly can't leave an older photo under the new
-  // caption; on error, swap anyway so the broken image and alt text show.
-  img.style.opacity = '0';
-  const newImg = new Image();
-  lbPending = newImg;
-  newImg.onload = newImg.onerror = () => {
-    if (lbPending !== newImg) return;
-    img.src = newImg.src;
-    img.style.opacity = '1';
-  };
-  newImg.src = p.src;
+    const when = (taken) => {
+      if (!taken) return '';
+      const [d, t] = taken.split('T');
+      const [y, m, day] = d.split('-');
+      return `${+day} ${MONTHS[m - 1]} ${y}, ${t}`;
+    };
 
-  img.alt = p.alt;
-  document.getElementById('lb-caption').textContent = p.alt;
-  document.getElementById('lb-desc').textContent = p.description || '';
-  document.getElementById('lb-counter').textContent = `${lbIndex + 1} / ${visible.length}`;
-  document.getElementById('lb-prev').disabled = lbIndex === 0;
-  document.getElementById('lb-next').disabled = lbIndex === visible.length - 1;
-}
+    // Show PHOTOS[i] in the viewer
+    const show = (i, animate) => {
+      index = i;
+      const p = PHOTOS[i];
+      const list = shown();
+      // The thumbnail first (already loaded), then the full size once it is
+      // in; only the latest request may swap, so quick steps never land on
+      // an older photo.
+      img.src = p.thumb;
+      img.alt = p.alt;
+      const full = new Image();
+      pending = full;
+      full.onload = () => { if (pending === full) img.src = full.src; };
+      full.src = p.src;
+      ambient.src = p.thumb;
+      viewer.style.setProperty('--tone', p.tone);
+      $('ph-count').textContent = `${pad(list.indexOf(i) + 1)} / ${pad(list.length)}`;
+      $('ph-series').textContent = p.album || '';
+      $('ph-title').textContent = p.alt;
+      $('ph-desc').textContent = p.description || '';
+      $('ph-taken-row').hidden = !p.taken;
+      $('ph-taken').textContent = when(p.taken);
+      $('ph-place-row').hidden = !p.location;
+      $('ph-place').textContent = p.location || '';
+      $('ph-facts').hidden = !p.taken && !p.location;
+      // Mark the photo in the film strip and bring it to the middle. Only
+      // the strip scrolls: scrollIntoView() would also scroll the viewer
+      // itself and push the whole view sideways.
+      let current = null;
+      strip.querySelectorAll('button').forEach((b) => {
+        const on = +b.dataset.index === i;
+        b.toggleAttribute('aria-current', on);
+        if (on) current = b;
+      });
+      if (current) {
+        strip.scrollTo({
+          left: current.offsetLeft - (strip.clientWidth - current.offsetWidth) / 2,
+          behavior: motion ? 'smooth' : 'auto',
+        });
+      }
+      if (animate && motion) {
+        img.animate([{ opacity: 0, transform: 'scale(0.985)' }, { opacity: 1, transform: 'none' }],
+                    { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      }
+    };
 
-function filterAlbum(btn, album) {
-  activeAlbum = album;
-  document.querySelectorAll('.album-tab').forEach(b => {
-    const active = b === btn;
-    b.classList.toggle('bg-base-100', active);
-    b.classList.toggle('shadow-xs', active);
-    b.classList.toggle('text-base-content', active);
-    b.classList.toggle('text-base-content/50', !active);
-  });
-  document.querySelectorAll('.gallery-item').forEach(el => {
-    el.classList.toggle('hidden', album !== null && el.dataset.album !== album);
-  });
-}
+    // Step through the chosen series, wrapping round at the ends
+    const step = (by) => {
+      const list = shown();
+      const at = list.indexOf(index);
+      show(list[(at + by + list.length) % list.length], true);
+    };
 
-document.addEventListener('keydown', e => {
-  if (!document.getElementById('lb-modal').open) return;
-  if (e.key === 'ArrowLeft') stepLightbox(-1);
-  if (e.key === 'ArrowRight') stepLightbox(1);
-});
+    // The film strip of the photos in the chosen series
+    const buildStrip = () => {
+      strip.replaceChildren(...shown().map((i) => {
+        const p = PHOTOS[i];
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.dataset.index = i;
+        b.setAttribute('aria-label', `Show ${p.alt}`);
+        b.style.setProperty('--r', p.ratio);
+        const t = document.createElement('img');
+        t.src = p.thumb;
+        t.alt = '';
+        b.append(t);
+        b.addEventListener('click', () => show(i, true));
+        return b;
+      }));
+    };
+
+    // Choose a series, from the page's filter or the viewer's: both mark it,
+    // the page shows only its section, and in the viewer the strip and the
+    // arrows keep to it (if the open photo is not in it, the viewer moves to
+    // the series' first photo)
+    const choose = (name) => {
+      album = name;
+      [...pageChips, ...viewerChips].forEach((c) => c.setAttribute('aria-pressed', c.dataset.album === name));
+      sections.forEach((s) => { s.hidden = !!name && s.dataset.album !== name; });
+      if (!viewer.open) return;
+      buildStrip();
+      const list = shown();
+      show(list.includes(index) ? index : list[0], !list.includes(index));
+    };
+
+    pageChips.forEach((c) => c.addEventListener('click', () => {
+      if (c.dataset.album !== album) morph(() => choose(c.dataset.album));
+    }));
+    viewerChips.forEach((c) => c.addEventListener('click', () => {
+      if (c.dataset.album !== album) choose(c.dataset.album);
+    }));
+
+    const thumbOf = (i) => links[i].querySelector('img');
+
+    // Open: the clicked photo grows into the viewer, keeping to the series
+    // chosen on the page
+    const open = (i) => {
+      buildStrip();
+      const from = thumbOf(i);
+      from.style.viewTransitionName = 'ph-photo';
+      morph(() => {
+        from.style.viewTransitionName = '';
+        show(i, false);
+        img.style.viewTransitionName = 'ph-photo';
+        viewer.showModal();
+      }).finally(() => { img.style.viewTransitionName = ''; });
+    };
+
+    // Close: the photo shrinks back into its place on the page
+    const close = () => {
+      if (!viewer.open) return;
+      const to = thumbOf(index);
+      img.style.viewTransitionName = 'ph-photo';
+      morph(() => {
+        img.style.viewTransitionName = '';
+        viewer.close();
+        to.style.viewTransitionName = 'ph-photo';
+      }).finally(() => { to.style.viewTransitionName = ''; });
+    };
+
+    gallery.addEventListener('click', (e) => {
+      const link = e.target.closest('.ph-link');
+      if (!link) return;
+      e.preventDefault();
+      open(+link.dataset.index);
+    });
+
+    $('ph-close').addEventListener('click', close);
+    $('ph-prev').addEventListener('click', () => step(-1));
+    $('ph-next').addEventListener('click', () => step(1));
+    viewer.addEventListener('cancel', (e) => { e.preventDefault(); close(); });   // Escape
+    viewer.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') step(-1);
+      if (e.key === 'ArrowRight') step(1);
+    });
+
+    // Swipe left or right on the photo to step through. A swipe also ends
+    // in a click, which must not count as one on the empty stage.
+    let startX = null;
+    let swiped = false;
+    img.draggable = false;
+    $('ph-stage').addEventListener('pointerdown', (e) => { startX = e.clientX; swiped = false; });
+    $('ph-stage').addEventListener('pointerup', (e) => {
+      if (startX === null) return;
+      const dx = e.clientX - startX;
+      startX = null;
+      swiped = Math.abs(dx) > 10;
+      if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+    });
+
+    // A click on the empty stage around the photo closes the viewer
+    $('ph-stage').addEventListener('click', (e) => {
+      if (swiped) { swiped = false; return; }
+      if (e.target.id === 'ph-stage') close();
+    });
+  })();
 </script>
 
 {% include 'footer.html' %}

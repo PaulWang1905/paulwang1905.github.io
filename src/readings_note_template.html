@@ -22,7 +22,7 @@
                     <p class="text-base-content/70 mb-4">Live reading list from my Github repository</p>
                     <div class="flex items-center gap-4 text-sm">
                         <a href="https://github.com/PaulWang1905/Readings" target="_blank" 
-                           class="btn btn-outline btn-primary btn-sm gap-2">
+                           class="glass-btn glass-btn--sm">
                             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                                 <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
                             </svg>
@@ -49,7 +49,7 @@
             <div>
                 <h3 class="font-bold">Error loading readings</h3>
                 <div class="text-xs" id="errorMessage"></div>
-                <button onclick="app.loadReadings()" class="btn btn-sm btn-ghost mt-2">
+                <button type="button" onclick="app.loadReadings()" class="glass-btn glass-btn--sm mt-2">
                     Try again
                 </button>
             </div>
@@ -63,7 +63,7 @@
                         <h3 class="card-title text-success">Data Loaded Successfully</h3>
                         <p class="opacity-70" id="lastUpdated">Last updated: Loading...</p>
                     </div>
-                    <button onclick="app.loadReadings()" class="btn btn-primary">
+                    <button type="button" onclick="app.loadReadings()" class="glass-btn glass-btn--primary">
                         Refresh Data
                     </button>
                 </div>
@@ -554,31 +554,15 @@
                 // All button
                 const allBtn = this.createTag('All', () => {
                     this.activeSubjects.clear();
-                    // Remove active class from all subject tags
-                    document.querySelectorAll('#subjectTags .btn').forEach(tag => {
-                        tag.classList.remove('btn-primary');
-                        tag.classList.add('btn-outline');
-                    });
-                    // Add active class to the All button
-                    allBtn.classList.add('btn-primary');
-                    allBtn.classList.remove('btn-outline');
+                    this.markTag(allBtn);
                     this.applyFilters();
                 }, true);
-                allBtn.classList.add('btn-primary'); // All is active by default
-                allBtn.classList.remove('btn-outline');
+                this.markTag(allBtn); // All is chosen by default
                 container.appendChild(allBtn);
-                
+
                 // Subject buttons
                 Array.from(this.subjects).sort().forEach(subject => {
-                    const btn = this.createTag(subject, () => {
-                        // Clear all selections first
-                        document.querySelectorAll('#subjectTags .btn').forEach(tag => {
-                            tag.classList.remove('btn-primary');
-                            tag.classList.add('btn-outline');
-                        });
-                        // Toggle this subject
-                        this.toggleSubject(subject);
-                    });
+                    const btn = this.createTag(subject, () => this.toggleSubject(subject));
                     // Looked up by subject, not by an id built with btoa(),
                     // which throws on any non-Latin-1 character
                     this.subjectButtons.set(subject, btn);
@@ -588,32 +572,26 @@
 
             createTag(text, onClick, isAll = false) {
                 const tag = document.createElement('button');
-                tag.className = 'btn btn-sm btn-outline';
+                tag.type = 'button';
+                tag.className = 'glass-btn glass-btn--sm';
+                tag.setAttribute('aria-pressed', 'false');
                 tag.textContent = text;
                 tag.onclick = onClick;
                 return tag;
             }
 
-            toggleSubject(subject) {
-                // Clear all active subjects first (single selection only)
-                this.activeSubjects.clear();
-                
-                // Add the clicked subject
-                this.activeSubjects.add(subject);
-                
-                // Update UI - remove active class from all subject tags first
-                document.querySelectorAll('#subjectTags .btn').forEach(tag => {
-                    tag.classList.remove('btn-primary');
-                    tag.classList.add('btn-outline');
+            // Mark one tag as the chosen one (the glass button's solid state)
+            markTag(chosen) {
+                document.querySelectorAll('#subjectTags .glass-btn').forEach(tag => {
+                    tag.setAttribute('aria-pressed', tag === chosen);
                 });
-                
-                // Add active class to the selected subject
-                const selectedTag = this.subjectButtons.get(subject);
-                if (selectedTag) {
-                    selectedTag.classList.add('btn-primary');
-                    selectedTag.classList.remove('btn-outline');
-                }
-                
+            }
+
+            toggleSubject(subject) {
+                // Single selection: the clicked subject replaces any other
+                this.activeSubjects.clear();
+                this.activeSubjects.add(subject);
+                this.markTag(this.subjectButtons.get(subject));
                 this.applyFilters();
             }
 
@@ -745,7 +723,7 @@
                             <!-- Action button -->
                             ${reading.link ? `
                             <div class="card-actions justify-end">
-                                <a href="${this.escape(reading.link)}" target="_blank" class="btn btn-primary btn-sm gap-2">
+                                <a href="${this.escape(reading.link)}" target="_blank" class="glass-btn glass-btn--primary glass-btn--sm">
                                     <span>View Paper</span>
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>

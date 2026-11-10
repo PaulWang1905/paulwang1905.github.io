@@ -79,16 +79,17 @@
     .highlight pre { margin: 0; background: transparent; line-height: 1.7142857; }
     .prose pre { padding: 0; background: transparent; border-radius: 0; }
     .prose code::before, .prose code::after { content: none; }
+    /* the copy button is a dark glass button (.glass-btn--dark in
+       styles.css), shown while the code block is hovered */
     .copy-btn {
       position: absolute; top: 0.5rem; right: 0.5rem;
-      padding: 0.2rem 0.6rem; font-size: 0.75rem; border-radius: 0.25rem;
-      background: rgba(255,255,255,0.15); color: #ccc; border: 1px solid rgba(255,255,255,0.2);
-      cursor: pointer; opacity: 0; transition: opacity 0.2s;
+      opacity: 0;
+      transition: opacity 0.2s, transform 0.5s var(--gb-spring), background-color 0.2s ease;
     }
     .highlight:hover .copy-btn, .copy-btn:focus-visible { opacity: 1; }
     /* touch screens have no hover, so keep the button visible there */
     @media (hover: none) { .copy-btn { opacity: 1; } }
-    .copy-btn.copied { background: rgba(100,200,100,0.3); color: #9f9; }
+    .copy-btn.copied { --gb-tint: rgba(100, 200, 100, 0.3); --gb-tint-hover: rgba(100, 200, 100, 0.4); color: #b8f5b8; }
   </style>
   <script>
     window.MathJax = {
@@ -379,6 +380,22 @@
       };
 
       follow(pill, document.getElementById('site-glass-lens'));
+
+      // The same glass for the rest of the page: siteGlass(host) bends what
+      // is behind host's .site-glass, sized to host and its border-radius,
+      // through a lens filter of its own (a blank copy of the pill's). Used
+      // by the photography viewer's buttons. Other browsers keep the frosted
+      // glass the CSS gives every .site-glass.
+      let lenses = 0;
+      window.siteGlass = (host) => {
+        const lens = document.getElementById('site-glass-lens').cloneNode(true);
+        lens.id = `site-glass-lens-${++lenses}`;
+        lens.querySelectorAll('feImage').forEach((map) => map.removeAttribute('href'));
+        lens.querySelectorAll('feDisplacementMap').forEach((step) => step.setAttribute('scale', 0));
+        document.querySelector('.site-glass-defs').append(lens);
+        host.querySelector('.site-glass i').style.backdropFilter = `url(#${lens.id}) saturate(150%) brightness(1.06)`;
+        follow(host, lens);
+      };
     }
 
     // The highlight follows the pointer across the pill
@@ -804,7 +821,8 @@ dd<span class="w"> </span><span class="k">if</span><span class="o">=</span>/dev/
 <script>
   document.querySelectorAll('.highlight').forEach(block => {
     const btn = document.createElement('button');
-    btn.className = 'copy-btn';
+    btn.type = 'button';
+    btn.className = 'glass-btn glass-btn--dark glass-btn--sm copy-btn';
     btn.textContent = 'Copy';
     block.appendChild(btn);
     btn.addEventListener('click', () => {

@@ -97,11 +97,11 @@
     <div class="md:container mx-auto px-5">
 
        <!-- Tag Filter Sidebar -->
-       <div class="enter hidden md:block w-48 shrink-0" style="--i: 1">
-        <div class="flex gap-2 sticky top-4">
-          <button class="btn btn-sm btn-primary tag-filter" data-tag="All">All</button>
+       <div class="enter hidden md:block" style="--i: 1">
+        <div class="flex flex-wrap gap-2">
+          <button type="button" class="glass-btn glass-btn--sm tag-filter" data-tag="All" aria-pressed="true">All</button>
           {% for tag in tags %}
-          <button class="btn btn-sm tag-filter" data-tag="{{ tag }}">{{ tag }}</button>
+          <button type="button" class="glass-btn glass-btn--sm tag-filter" data-tag="{{ tag }}" aria-pressed="false">{{ tag }}</button>
           {% endfor %}
         </div>
       </div>
@@ -160,10 +160,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // Add click event to all tag filter buttons
   tagButtons.forEach((button) => {
     button.addEventListener("click", () => {
-      // Remove active class from all buttons
-      tagButtons.forEach((btn) => btn.classList.remove("btn-primary"));
-      // Add active class to the clicked button
-      button.classList.add("btn-primary");
+      // Mark the clicked button as the chosen one
+      tagButtons.forEach((btn) => btn.setAttribute("aria-pressed", btn === button));
 
       const selectedTag = button.getAttribute("data-tag");
 

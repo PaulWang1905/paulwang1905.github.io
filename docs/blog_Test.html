@@ -304,6 +304,22 @@
       };
 
       follow(pill, document.getElementById('site-glass-lens'));
+
+      // The same glass for the rest of the page: siteGlass(host) bends what
+      // is behind host's .site-glass, sized to host and its border-radius,
+      // through a lens filter of its own (a blank copy of the pill's). Used
+      // by the photography viewer's buttons. Other browsers keep the frosted
+      // glass the CSS gives every .site-glass.
+      let lenses = 0;
+      window.siteGlass = (host) => {
+        const lens = document.getElementById('site-glass-lens').cloneNode(true);
+        lens.id = `site-glass-lens-${++lenses}`;
+        lens.querySelectorAll('feImage').forEach((map) => map.removeAttribute('href'));
+        lens.querySelectorAll('feDisplacementMap').forEach((step) => step.setAttribute('scale', 0));
+        document.querySelector('.site-glass-defs').append(lens);
+        host.querySelector('.site-glass i').style.backdropFilter = `url(#${lens.id}) saturate(150%) brightness(1.06)`;
+        follow(host, lens);
+      };
     }
 
     // The highlight follows the pointer across the pill
@@ -414,15 +430,15 @@
     <div class="md:container mx-auto px-5">
 
        <!-- Tag Filter Sidebar -->
-       <div class="enter hidden md:block w-48 shrink-0" style="--i: 1">
-        <div class="flex gap-2 sticky top-4">
-          <button class="btn btn-sm btn-primary tag-filter" data-tag="All">All</button>
+       <div class="enter hidden md:block" style="--i: 1">
+        <div class="flex flex-wrap gap-2">
+          <button type="button" class="glass-btn glass-btn--sm tag-filter" data-tag="All" aria-pressed="true">All</button>
           
-          <button class="btn btn-sm tag-filter" data-tag="math">math</button>
+          <button type="button" class="glass-btn glass-btn--sm tag-filter" data-tag="math" aria-pressed="false">math</button>
           
-          <button class="btn btn-sm tag-filter" data-tag="test">test</button>
+          <button type="button" class="glass-btn glass-btn--sm tag-filter" data-tag="test" aria-pressed="false">test</button>
           
-          <button class="btn btn-sm tag-filter" data-tag="latex">latex</button>
+          <button type="button" class="glass-btn glass-btn--sm tag-filter" data-tag="latex" aria-pressed="false">latex</button>
           
         </div>
       </div>
@@ -805,10 +821,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // Add click event to all tag filter buttons
   tagButtons.forEach((button) => {
     button.addEventListener("click", () => {
-      // Remove active class from all buttons
-      tagButtons.forEach((btn) => btn.classList.remove("btn-primary"));
-      // Add active class to the clicked button
-      button.classList.add("btn-primary");
+      // Mark the clicked button as the chosen one
+      tagButtons.forEach((btn) => btn.setAttribute("aria-pressed", btn === button));
 
       const selectedTag = button.getAttribute("data-tag");
 

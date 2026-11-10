@@ -6,6 +6,7 @@ Run with:  python build.py
 
 The previous self-contained build script is kept as build_legacy.py.
 '''
+import importlib.util
 import sys
 from pathlib import Path
 
@@ -19,14 +20,30 @@ sys.path[:] = [p for p in sys.path if Path(p or '.').resolve() != HERE]
 import oxie  # noqa: E402
 from oxie import Site, SiteConfig, SitemapEntry, load_updates_file  # noqa: E402
 
+
+def load_local(name: str):
+    '''
+    Import one of this folder's own modules (e.g. site_photos.py). The
+    folder is off the import path (above), so a plain import would not
+    find it; load it from its file instead.
+    '''
+    spec = importlib.util.spec_from_file_location(name, HERE / f"{name}.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+site_photos = load_local("site_photos")
+
 UPDATES_PAGE = "updates.html"
 
 
 class PersonalSite(Site):
     '''
-    oxie's Site plus an "All updates" page. oxie puts only the latest few
-    updates on the home page; this renders every entry in
-    source/updates.yaml to docs/updates.html and lists it in the sitemap.
+    oxie's Site plus an "All updates" page, and a photography page with
+    more about each photo. oxie puts only the latest few updates on the
+    home page; this renders every entry in source/updates.yaml to
+    docs/updates.html and lists it in the sitemap.
     '''
 
     def __init__(self, config: SiteConfig = None) -> None:
@@ -52,6 +69,21 @@ class PersonalSite(Site):
         with open(self.config.output_dir / UPDATES_PAGE, "w", encoding="utf-8") as f:
             f.write(html)
         print(f"{UPDATES_PAGE} built ({len(self.all_updates)} updates)")
+
+    def render_photography_page(self) -> None:
+        '''
+        oxie 0.5.0's photography page, with the photos read by
+        site_photos.py (locations, sizes, dates and colours added).
+        '''
+        albums, all_photos = site_photos.load_photos(self.config.photos_md, self.config.source_dir)
+        html = self.template("photography_template.html").render(
+            meta_data=self.meta_data,
+            phrases=self.meta_data["phrases"],
+            albums=albums,
+            all_photos=all_photos,
+        )
+        with open(self.config.output_dir / "photography.html", "w", encoding="utf-8") as f:
+            f.write(html)
 
     def sitemap_entries(self) -> list:
         latest = self.all_updates[0].date.strftime("%Y-%m-%d") if self.all_updates else None

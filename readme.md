@@ -42,6 +42,7 @@ src/
   *.html (templates)
   styles.css
 build.py
+site_photos.py      (the photography page's photo data; loaded by build.py)
 requirements.txt
 package.json
 tailwind.config.js
